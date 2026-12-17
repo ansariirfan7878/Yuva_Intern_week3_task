@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JavaScript Interactive Demo</title>
+<style>
+  :root { --bg:#f4f7fb; --card:#ffffff; --text:#172033; --muted:#596579; --accent:#f07818; }
+  body.dark { --bg:#121826; --card:#202b3d; --text:#f4f7fb; --muted:#c1cada; --accent:#ff9b45; }
+  * { box-sizing:border-box; }
+  html { scroll-behavior:smooth; }
+  body { margin:0; font-family:Arial,sans-serif; background:var(--bg); color:var(--text); transition:background .25s,color .25s; line-height:1.6; }
+  header { background:var(--card); padding:18px 7%; display:flex; justify-content:space-between; align-items:center; position:sticky; top:0; box-shadow:0 2px 12px #0001; }
+  header strong { font-size:20px; }
+  button { background:var(--accent); color:white; border:0; border-radius:8px; padding:11px 16px; cursor:pointer; font-weight:bold; }
+  main { max-width:900px; margin:42px auto; padding:0 20px; }
+  .hero { padding:30px; background:var(--card); border-radius:16px; margin-bottom:22px; }
+  .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+  .card { background:var(--card); padding:24px; border-radius:16px; box-shadow:0 5px 20px #0000000a; }
+  label { display:block; margin:12px 0 5px; font-weight:bold; }
+  input, textarea { width:100%; padding:12px; border:1px solid #aab3c2; border-radius:8px; background:var(--bg); color:var(--text); }
+  textarea { min-height:100px; resize:vertical; }
+  #formMessage { margin-top:12px; font-weight:bold; }
+  #topBtn { position:fixed; right:24px; bottom:24px; display:none; border-radius:50%; width:48px; height:48px; padding:0; font-size:22px; }
+  footer { text-align:center; color:var(--muted); padding:30px; }
+  @media(max-width:650px){ .grid{grid-template-columns:1fr;} header{padding:14px 5%;} }
+</style>
+</head>
+<body>
+<header>
+  <strong>JavaScript Demo</strong>
+  <button id="themeBtn" type="button">Switch to Dark Mode</button>
+</header>
+<main>
+  <section class="hero">
+    <h1>Make a Website Interactive</h1>
+    <p>This sample page demonstrates three JavaScript features: a theme switcher, contact form validation, and a back-to-top button.</p>
+  </section>
+  <section class="grid">
+    <div class="card">
+      <h2>Contact Form</h2>
+      <form id="contactForm" novalidate>
+        <label for="name">Name</label>
+        <input id="name" name="name" placeholder="Enter your name">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="name@example.com">
+        <label for="message">Message</label>
+        <textarea id="message" name="message" placeholder="Write your message"></textarea>
+        <p><button type="submit">Check Form</button></p>
+        <p id="formMessage" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+    <div class="card">
+      <h2>How it works</h2>
+      <p><b>Dark/Light Mode:</b> The theme button adds or removes the <code>dark</code> class on the page body.</p>
+      <p><b>Form Validation:</b> JavaScript checks required fields and uses the browser email validity check.</p>
+      <p><b>Back to Top:</b> The button appears after scrolling and smoothly returns the page to the top.</p>
+    </div>
+  </section>
+  <section class="card" style="margin-top:22px; min-height:520px">
+    <h2>Scroll Test Area</h2>
+    <p>Scroll down this section to see the Back-to-Top button appear.</p>
+    <p>JavaScript responds to user actions called events. Examples include clicking a button, submitting a form, and scrolling a page.</p>
+  </section>
+</main>
+<footer>Week 3 – Add JavaScript | Practice Project</footer>
+<button id="topBtn" type="button" aria-label="Back to top">↑</button>
+<script>
+  // Feature 1: Dark/Light Mode
+  const themeBtn = document.getElementById('themeBtn');
+  themeBtn.addEventListener('click', function () {
+    document.body.classList.toggle('dark');
+    const darkModeOn = document.body.classList.contains('dark');
+    themeBtn.textContent = darkModeOn ? 'Switch to Light Mode' : 'Switch to Dark Mode';
+  });
+
+  // Feature 2: Contact form validation
+  const contactForm = document.getElementById('contactForm');
+  const formMessage = document.getElementById('formMessage');
+  contactForm.addEventListener('submit', function (event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const emailInput = document.getElementById('email');
+    const message = document.getElementById('message').value.trim();
+
+    if (!name || !emailInput.value.trim() || !message) {
+      formMessage.textContent = 'Please fill in all fields.';
+      formMessage.style.color = '#d04436';
+    } else if (!emailInput.checkValidity()) {
+      formMessage.textContent = 'Please enter a valid email address.';
+      formMessage.style.color = '#d04436';
+    } else {
+      formMessage.textContent = 'Your form is valid. Thank you!';
+      formMessage.style.color = '#16834a';
+    }
+  });
+
+  // Feature 3: Back-to-Top Button
+  const topBtn = document.getElementById('topBtn');
+  window.addEventListener('scroll', function () {
+    topBtn.style.display = window.scrollY > 250 ? 'block' : 'none';
+  });
+  topBtn.addEventListener('click', function () {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+</script>
+</body>
+</html>

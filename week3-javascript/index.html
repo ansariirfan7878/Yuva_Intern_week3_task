@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JavaScript Interactive Website</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h2>My Website</h2>
+        <button id="themeBtn">Dark Mode</button>
+    </header>
+
+    <section class="hero">
+        <h1>Welcome to My Website</h1>
+        <p>Learning JavaScript by creating interactive features.</p>
+    </section>
+
+    <section class="container">
+        <div class="card">
+            <h2>Contact Form</h2>
+            <form id="contactForm">
+                <label for="name">Name</label>
+                <input type="text" id="name" placeholder="Enter your name">
+
+                <label for="email">Email</label>
+                <input type="email" id="email" placeholder="Enter your email">
+
+                <label for="message">Message</label>
+                <textarea id="message" placeholder="Enter your message"></textarea>
+
+                <button type="submit">Submit</button>
+                <p id="result" role="status" aria-live="polite"></p>
+            </form>
+        </div>
+
+        <div class="card">
+            <h2>About JavaScript</h2>
+            <p>JavaScript makes websites interactive. It helps us create buttons, validate forms and perform different actions.</p>
+        </div>
+    </section>
+
+    <footer>
+        <p>Week 3 - Add JavaScript | Web Development Internship</p>
+    </footer>
+
+    <button id="topBtn" aria-label="Back to top">↑</button>
+    <script src="script.js"></script>
+</body>
+</html>
